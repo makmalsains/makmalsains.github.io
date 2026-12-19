@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Makmal Bayang-bayang | Sains Tahun 4</title>
+<style>
+:root{color-scheme:dark;--navy:#0c1628;--panel:#14243b;--ink:#f1f7ff;--sub:#b9cbe3;--accent:#ffdb78;--teal:#79edcb}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#233f60,var(--navy) 55%);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:24px 16px 48px}header{padding:14px 4px}h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.08;margin:.25em 0}h2{font-size:1.3rem;margin:0 0 .4em}p{margin:.5em 0}small,.sub{color:var(--sub)}.kicker{letter-spacing:.11em;color:var(--teal);font-weight:800}section{background:var(--panel);border:1px solid #405675;border-radius:19px;padding:18px;margin-top:16px}button{font:inherit;background:#263e60;color:white;border:1px solid #7791b3;border-radius:10px;padding:9px 13px;min-height:44px;cursor:pointer}button[aria-pressed=true],.primary{background:var(--accent);border-color:var(--accent);color:#172033;font-weight:750}button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.feedback{color:var(--teal);min-height:1.6em}input[type=range]{width:100%;height:42px;accent-color:var(--accent);cursor:pointer}.labels{display:flex;justify-content:space-between;color:var(--sub);font-size:.92rem}svg{display:block;width:100%;height:auto;background:#0a1526;border-radius:12px;margin:12px 0}svg text{font:700 22px system-ui;fill:#fff} .readings{display:flex;gap:12px;flex-wrap:wrap}.reading{background:#0c1829;padding:8px 12px;border-radius:8px;flex:1;min-width:130px}strong{color:var(--accent)}.note{border-left:3px solid var(--teal);padding-left:12px}footer{margin-top:20px;color:var(--sub);font-size:.9rem}
+</style>
+<main><header><div class=kicker>MAKMAL MINI · SAINS TAHUN 4</div><h1>Kenapa bayang-bayang jadi besar?</h1><p>Gerakkan lampu suluh. Perhatikan bayang-bayang mainan pada skrin.</p></header>
+<section aria-labelledby=teka><h2 id=teka>1. Teka dahulu</h2><p>Apabila lampu didekatkan kepada mainan, apakah yang berlaku pada saiz bayang-bayang?</p><div class=row id=guess><button aria-pressed=false data-v=besar>Jadi lebih besar</button><button aria-pressed=false data-v=kecil>Jadi lebih kecil</button><button aria-pressed=false data-v=sama>Tidak berubah</button></div><p id=guessFeedback class=feedback aria-live=polite></p></section>
+<section aria-labelledby=uji><h2 id=uji>2. Uji ramalan</h2><p><strong>Ubah lampu sahaja.</strong> Mainan dan skrin kekal di tempat yang sama.</p>
+<svg id=scene viewBox="0 0 640 300" role=img aria-label="Pandangan sisi lampu, mainan dan skrin dengan bayang-bayang">
+<defs><linearGradient id=beam><stop stop-color="#ffdb78" stop-opacity=".58"/><stop offset="1" stop-color="#ffdb78" stop-opacity=".23"/></linearGradient></defs>
+<path d="M25 250H600" stroke="#405675" stroke-width="2"/><rect x="460" y="37" width="28" height="225" rx="5" fill="#d6e5f9"/>
+<polygon id=rays fill="url(#beam)"/><line id=upper stroke="#ffdb78" stroke-width="2" stroke-dasharray="7 6"/><line id=lower stroke="#ffdb78" stroke-width="2" stroke-dasharray="7 6"/>
+<rect id=shadow x="463" width="22" rx="3" fill="#293c56"/>
+<rect x="346" y="138" width="18" height="24" rx="4" fill="#79edcb" stroke="#d5ffef" stroke-width="2"/>
+<g id=lamp><rect x="-48" y="-12" width="37" height="24" rx="6" fill="#b0c7e5"/><path d="M-12 -12L0 -18V18L-12 12Z" fill="#ffdb78"/></g>
+<text id=lLamp x="80" y="284" text-anchor="middle">Lampu</text><text x="356" y="284" text-anchor="middle">Mainan</text><text x="475" y="284" text-anchor="middle">Skrin</text>
+</svg>
+<label for=dist>Jarak lampu ke mainan</label>
+<input type=range id=dist min=10 max=40 step=1 value=40 aria-describedby=rangeNote>
+<div class=labels id=rangeNote><span>10 cm · dekat</span><span>40 cm · jauh</span></div>
+<div class=row><button id=near>Lampu dekat</button><button id=far>Lampu jauh</button><button id=reset>Tetap semula</button></div>
+<div class=readings aria-live=polite><div class=reading>Jarak: <strong id=dRead></strong></div><div class=reading>Tinggi bayang-bayang: <strong id=hRead></strong></div></div>
+<p class=sub>Rajah model. Dalam simulasi, tinggi mainan ialah 4 cm dan jaraknya ke skrin kekal 20 cm.</p>
+</section>
+<section aria-labelledby=terang><h2 id=terang>3. Terangkan apa yang berlaku</h2><p>Bandingkan dua bacaan. Di manakah bayang-bayang lebih besar, dan kenapa?</p><button class=primary id=show aria-expanded=false aria-controls=explain>Semak penerangan</button>
+<div class=note id=explain hidden><p>Pada <strong>40 cm</strong>, bayang-bayang setinggi <strong>6 cm</strong>. Pada <strong>10 cm</strong>, tingginya <strong>12 cm</strong>.</p><p>Cahaya bergerak lurus. Apabila lampu lebih dekat, mainan menghalang bahagian sinaran yang lebih luas ke arah skrin. Maka bayang-bayang pada skrin lebih besar.</p><p>Cuba sebut semula: <em>“Apabila lampu lebih dekat, bayang-bayang menjadi …”</em></p></div>
+</section><footer>DSKP Sains Tahun 4 · 5.1.3 (fokus pada saiz bayang-bayang) · Tiada log masuk atau pengumpulan data.</footer></main>
+<script>
+"use strict";
+const g=id=>document.getElementById(id);
+function draw(){const d=Number(g("dist").value),x=355-6*d,H=4*(1+20/d),u=150-H*3,l=150+H*3;
+g("lamp").setAttribute("transform","translate("+x+" 150)");g("lLamp").setAttribute("x",x);
+g("rays").setAttribute("points",x+",150 475,"+u+" 475,"+l);
+for(const [id,y] of [["upper",u],["lower",l]])for(const [k,v] of Object.entries({x1:x,y1:150,x2:475,y2:y}))g(id).setAttribute(k,v);
+g("shadow").setAttribute("y",u);g("shadow").setAttribute("height",l-u);
+g("dRead").textContent=d+" cm";g("hRead").textContent=H.toLocaleString("ms-MY",{maximumFractionDigits:1})+" cm";
+}
+const guesses=[...g("guess").querySelectorAll("button")];
+for(const b of guesses)b.onclick=()=>{guesses.forEach(v=>v.setAttribute("aria-pressed",String(v===b)));g("guessFeedback").textContent="Ramalan dipilih. Sekarang bandingkan bacaan lampu dekat dan jauh.";};
+g("dist").oninput=draw;
+function set(d){g("dist").value=d;draw();}
+g("near").onclick=()=>set(10);g("far").onclick=()=>set(40);
+function reveal(show){g("explain").hidden=!show;g("show").setAttribute("aria-expanded",String(show));g("show").textContent=show?"Tutup penerangan":"Semak penerangan";}
+g("show").onclick=()=>reveal(g("explain").hidden);
+g("reset").onclick=()=>{set(40);guesses.forEach(v=>v.setAttribute("aria-pressed","false"));g("guessFeedback").textContent="";reveal(false);};
+draw();
+</script></html>
